@@ -1,108 +1,346 @@
-# SmartPark-IoT: Bãi Đỗ Xe Thông Minh Tích Hợp Đặt Chỗ & Cảnh Báo Khẩn Cấp
+# SmartPark-IoT: Bãi Đỗ Xe Thông Minh Tích Hợp Đặt Chỗ Qua Gmail & Cảnh Báo Khẩn Cấp
 
-> **Đề tài cuối kỳ môn học: phát triển ứng dụng IoT**  
-> **Giảng viên:** Nguyễn Anh Tuấn  
-> **Sinh viên thực hiện:** Nguyễn Tuấn Vũ - 23001639  
-> **Mã nguồn:** PlatformIO | ESP32 | Node-RED
-> 
-## 1. Đặt Bài Toán & Nhu Cầu Thực Tế
+[![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-orange?logo=platformio)](https://platformio.org/)
+[![Framework](https://img.shields.io/badge/Framework-Arduino-00979D?logo=arduino)](https://www.arduino.cc/)
+[![Protocol](https://img.shields.io/badge/Protocol-MQTT%20(EMQX)-660066?logo=mqtt)](https://www.emqx.io/)
+[![Dashboard](https://img.shields.io/badge/Dashboard-Node--RED-8F0000?logo=nodered)](https://nodered.org/)
+[![Notification](https://img.shields.io/badge/Email-Gmail%20SMTP-EA4335?logo=gmail)](https://mail.google.com/)
 
-Trong các đô thị hiện đại, việc tìm kiếm chỗ đỗ xe ô tô tại các trung tâm thương mại hay tòa nhà văn phòng gây lãng phí nhiều thời gian và nhiên liệu. Các hệ thống bãi đỗ xe truyền thống gặp phải những hạn chế chính:
-- **Thiếu thông tin thời gian thực:** Người lái xe không biết bãi đỗ còn bao nhiêu vị trí trống trước khi tiến vào bãi.
-- **Tình trạng chiếm giữ ô đỗ sai quy định:** Không có cơ chế quản lý việc đặt chỗ trước hoặc cảnh báo khi đỗ sai ô đã đăng ký.
-- **Ứng phó sự cố kém:** Khi xảy ra sự cố cháy nổ, hệ thống barrier cố định làm chậm quá trình di chuyển thoát hiểm của phương tiện.
-
-**Mục tiêu dự án:** Xây dựng hệ thống quản lý bãi đỗ xe thông minh ứng dụng vi điều khiển ESP32 và giao thức MQTT, cho phép giám sát/điều khiển từ xa qua giao diện Node-RED Dashboard, tích hợp xác thực thẻ từ RFID ra/vào, cơ chế đặt chỗ linh hoạt và xả trạm tự động khi xảy ra khẩn cấp.
+> **Đề tài cuối kỳ môn học:** Phát triển ứng dụng IoT  
+> **Giảng viên hướng dẫn:** Nguyễn Anh Tuấn  
+> **Sinh viên thực hiện:** Nguyễn Tuấn Vũ — MSSV: `23001639`  
+> **Kho mã nguồn:** [VuNguyen05/SmartPark](https://github.com/VuNguyen05/SmartPark)  
+> **Nền tảng sử dụng:** ESP32 DevKit V1 · PlatformIO · MQTT (`broker.emqx.io`) · Node-RED Dashboard
 
 ---
 
-## 2. Tính Sáng Tạo & Điểm Mới Của Đề Tài
+## Mục Lục
 
-1. **Xác thực RFID & Quản lý lượt xe hai cổng:** Tách biệt hai trạm quẹt thẻ ra/vào độc lập trên cùng bus SPI. Hỗ trợ đối chiếu thông tin thẻ, lưu trữ thời gian và tự động mở thanh chắn Barrier tương ứng.
-2. **Giám sát ô đỗ Siêu âm & Đèn LED KY-009 3 trạng thái:** Sử dụng cảm biến siêu âm HC-SR04 đo khoảng cách chính xác, kết hợp Module LED RGB KY-009 trực quan tại từng ô đỗ:
-   - **Xanh lá (Green):** Chỗ trống.
-   - **Vàng (Yellow):** Chỗ đã được đặt trước qua Dashboard.
-   - **Đỏ (Red):** Chỗ đã có xe đỗ.
-3. **Đặt chỗ trước linh hoạt (Dynamic Reservation):** Người dùng có thể đặt chỗ qua Web/Mobile Dashboard. Ô đỗ sẽ kích hoạt đếm ngược thời gian chờ và chuyển LED chỉ dẫn sang màu vàng.
-4. **Cảnh báo đỗ sai vị trí (Anti-Poaching Protection):** Khi phát hiện xe cố tình đỗ vào vị trí đã được đặt trước mà chưa xác thực, còi Buzzer tại chỗ sẽ phát báo động và gửi thông báo vi phạm tới máy chủ trung tâm.
-5. **Chế độ Xả trạm khẩn cấp (Smart Evacuation Mode):** Tích hợp cảm biến DHT11 giám sát nhiệt độ môi trường. Khi phát hiện nhiệt độ vượt ngưỡng báo cháy ($> 50^\circ\text{C}$), toàn bộ Barrier tự động mở $90^\circ$, còi hú báo động liên tục và gửi tín hiệu ưu tiên cao nhất về Dashboard.
+1. [Đặt Bài Toán & Mục Tiêu Đề Tài](#1-đặt-bài-toán--mục-tiêu-đề-tài)
+2. [Tính Sáng Tạo & Điểm Mới](#2-tính-sáng-tạo--điểm-mới)
+3. [Kiến Trúc Hệ Thống & Sơ Đồ Kết Nối](#3-kiến-trúc-hệ-thống--sơ-đồ-kết-nối)
+4. [Thư Viện Hình Ảnh Linh Kiện](#4-thư-viện-hình-ảnh-linh-kiện)
+5. [Giao Thức MQTT & Đặc Tả Gói Tin JSON](#5-giao-thức-mqtt--đặc-tả-gói-tin-json)
+6. [Luồng Hoạt Động Chi Tiết](#6-luồng-hoạt-động-chi-tiết)
+7. [Cấu Trúc Dự Án & Thư Viện](#7-cấu-trúc-dự-án--thư-viện)
+8. [Hướng Dẫn Cài Đặt & Triển Khai](#8-hướng-dẫn-cài-đặt--triển-khai)
+9. [Giao Diện Node-RED Dashboard](#9-giao-diện-node-red-dashboard)
+10. [Kịch Bản Kiểm Thử (Test Cases)](#10-kịch-bản-kiểm-thử-test-cases)
+11. [Các Lỗi Thường Gặp & Cách Khắc Phục](#11-các-lỗi-thường-gặp--cách-khắc-phục)
+12. [Hạn Chế Hiện Tại & Hướng Phát Triển](#12-hạn-chế-hiện-tại--hướng-phát-triển)
 
 ---
 
-## 3. Sơ Đồ Khối Hệ Thống (System Block Diagram)
-    +-------------------------------------------------------+
-    |                  ĐẦU VÀO / CẢM BIẾN                   |
-    |  - RFID RC522 (Cổng Vào & Cổng Ra - Giao tiếp SPI)    |
-    |  - HC-SR04 UltraSonic (Slot 1 & Slot 2)               |
-    |  - DHT11 đo nhiệt độ bãi đỗ xe                        |
-    +---------------------------+---------------------------+
-                                |
-                                v
-    +-------------------------------------------------------+
-    |                  VI ĐIỀU KHIỂN TRUNG TÂM              |
-    |                     (ESP32 Devkit V1)                 |
-    +-------------+---------------------------+-------------+
-                  |                           |
-                  v                           v
-    +---------------------------+   +---------------------------+
-    |     THIẾT BỊ THỰC THI     |   |   GIAO THỨC TRUYỀN THÔNG  |
-    |  - 2 x Servo SG90         |   |        MQTT Broker        |
-    |  - Màn hình LCD 1602 I2C  |   |      (HiveMQ / EMQX)      |
-    |  - Buzzer Cảnh báo        |   +-----------+---------------+
-    +---------------------------+               |
-                                                v
-                                    +---------------------------+
-                                    | NODE-RED DASHBOARD        |
-                                    | - Quản lý UID thẻ         |
-                                    | - Hiển thị ô đỗ real-time |
-                                    | - Báo động và đặt chỗ     |
-                                    +---------------------------+
-Sơ Đồ Kết Nối Pin
+## 1. Đặt Bài Toán & Mục Tiêu Đề Tài
 
-| Tên linh kiện | Loại | Chân ESP32 kết nối | Chức năng |
+Tại các trung tâm thương mại, bệnh viện và tòa nhà văn phòng ở đô thị, việc tìm chỗ đỗ xe thủ công gây lãng phí thời gian, nhiên liệu và dễ dẫn đến ùn tắc cục bộ. Các bãi xe truyền thống tồn tại ba điểm nghẽn lớn:
+
+- **Thiếu dữ liệu thời gian thực:** Tài xế không biết bãi còn bao nhiêu ô trống trước khi vào cổng.
+- **Không kiểm soát được chỗ đặt trước:** Dễ xảy ra tình trạng xe khác chiếm chỗ đã đăng ký mà hệ thống không cảnh báo được.
+- **Ứng phó cháy nổ thụ động:** Barrier cố định và thiếu cơ chế xả trạm tự động làm chậm thoát hiểm khi có hỏa hoạn.
+
+**Mục tiêu đề tài:** Thiết kế và triển khai hoàn chỉnh mô hình bãi đỗ xe thông minh 2 ô đỗ (có khả năng mở rộng) dựa trên vi điều khiển ESP32 và giao thức MQTT, kết hợp:
+
+- Xác thực kép thẻ từ RFID (cho khách vãng lai) và mã PIN 4 số gửi tự động qua Gmail (cho khách đặt trước).
+- Giám sát trạng thái từng ô đỗ theo thời gian thực qua cảm biến siêu âm HC-SR04 và đèn LED RGB KY-009.
+- Cảnh báo đỗ sai vị trí và xả trạm khẩn cấp tự động khi cảm biến lửa phát hiện tia lửa.
+- Giám sát, thống kê, đặt chỗ trước và điều khiển cổng trực tiếp trên giao diện Node-RED Dashboard.
+
+---
+
+## 2. Tính Sáng Tạo & Điểm Mới
+
+1. **Xác thực kép tại cổng (RFID + PIN 4 số qua Gmail):**
+   - **Khách vãng lai:** Sử dụng 2 đầu đọc RFID RC522 tách biệt cổng VÀO/RA dùng chung bus SPI, chống quẹt trùng thẻ đang ở trong bãi và chặn vào khi hết chỗ trống.
+   - **Khách đặt chỗ trước:** Đăng ký bằng biển số xe, chọn ô đỗ (Slot 1/2), thời gian giữ chỗ và địa chỉ Gmail bất kỳ. Node-RED tự động sinh mã PIN 4 số, đồng bộ xuống ESP32 qua MQTT và gửi email xác nhận tự động qua SMTP Gmail.
+2. **Giám sát ô đỗ bằng HC-SR04 & LED RGB KY-009 3 trạng thái:**
+   - **Xanh lá:** Ô đỗ trống, sẵn sàng nhận xe hoặc đặt trước.
+   - **Vàng:** Ô đỗ đang được giữ chỗ trước và đếm ngược thời gian hết hạn.
+   - **Đỏ:** Ô đỗ đã có xe (khoảng cách đo được dưới 10 cm).
+3. **Đặt chỗ linh hoạt có tự động hủy quá hạn:** Ô đỗ được giữ theo thời gian khách đã đăng ký (mặc định 120 giây). Nếu hết giờ mà chủ xe chưa nhập PIN vào bãi, ESP32 tự động trả ô về trạng thái trống, chuyển đèn LED về xanh lá và đồng bộ lên Dashboard.
+4. **Chống chiếm chỗ sai quy định (Anti-Poaching Protection):** Nếu có xe đỗ vào ô đang được đặt trước mà chưa xác thực mã PIN hợp lệ tại cổng VÀO, còi Buzzer phát cảnh báo 3 tiếng, màn hình LCD báo sai chỗ kèm số thứ tự ô và gửi cảnh báo vi phạm tức thời lên Dashboard.
+5. **Chế độ Xả trạm khẩn cấp (Smart Evacuation Mode):** Sử dụng cảm biến lửa hồng ngoại có lọc nhiễu phần mềm (kiểm tra mỗi 0,3 giây, phải phát hiện lửa liên tiếp 3 lần — khoảng 0,9 giây — mới kích hoạt báo cháy). Khi xác nhận có lửa hoặc bấm nút khẩn cấp trên Dashboard:
+   - Cả 2 thanh chắn Barrier tự động mở lên góc 90° để giải phóng phương tiện.
+   - Còi Buzzer hú ngắt quãng liên tục theo chu kỳ 0,25 giây.
+   - Màn hình LCD chuyển sang thông báo báo cháy và xả trạm khẩn cấp, đồng thời Dashboard bật băng rôn và cửa sổ cảnh báo đỏ.
+   - Tự động duy trì hoặc kích hoạt lại báo động nếu ngọn lửa chưa được dập hẳn.
+
+---
+
+## 3. Kiến Trúc Hệ Thống & Sơ Đồ Kết Nối
+
+### 3.1. Sơ đồ khối hệ thống
+
+```mermaid
+flowchart TB
+    subgraph INPUT["Đầu vào / Cảm biến"]
+        R1["RFID RC522 - Cổng VÀO (SPI, SS=5)"]
+        R2["RFID RC522 - Cổng RA (SPI, SS=15)"]
+        U1["HC-SR04 Slot 1 (Trig=13, Echo=34)"]
+        U2["HC-SR04 Slot 2 (Trig=14, Echo=35)"]
+        FL["Cảm biến lửa LM393 (DO=27)"]
+    end
+
+    MCU["Vi điều khiển trung tâm<br/>ESP32 DevKit V1 (Wi-Fi 2.4GHz)"]
+
+    subgraph OUTPUT["Thiết bị thực thi & Hiển thị"]
+        SV1["Servo SG90 Cổng VÀO (PWM=25)"]
+        SV2["Servo SG90 Cổng RA (PWM=26)"]
+        L1["LED RGB KY-009 Slot 1 (16, 17)"]
+        L2["LED RGB KY-009 Slot 2 (33, 32)"]
+        LCD["LCD 1602 I2C (SDA=21, SCL=22)"]
+        BZ["Buzzer cảnh báo (GPIO 12)"]
+    end
+
+    BROKER["MQTT Broker<br/>broker.emqx.io:1883"]
+    NR["Node-RED Server<br/>(Xử lý luồng & Sinh mã PIN)"]
+    UI["Node-RED Dashboard (/ui)<br/>Máy tính / Điện thoại"]
+    MAIL["Gmail SMTP (smtp.gmail.com:465)<br/>Gửi mã PIN tới email khách hàng"]
+
+    INPUT --> MCU
+    MCU --> OUTPUT
+    MCU <-->|"JSON qua Wi-Fi/MQTT"| BROKER
+    BROKER <-->|"Subscribe / Publish"| NR
+    NR <--> UI
+    NR -->|"node-red-node-email"| MAIL
+```
+
+### 3.2. Sơ đồ chân kết nối chi tiết (Pinout)
+
+| Linh kiện | Loại | Chân ESP32 kết nối | Chức năng / Ghi chú |
 | :--- | :--- | :--- | :--- |
-| **ESP32 DevKit V1** | Vi điều khiển | - | Bộ xử lý trung tâm & Kết nối Wi-Fi / MQTT |
-| **RFID RC522 (Cổng vào)** | Đầu đọc thẻ RFID | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SDA (SS): 5`** | Đọc thẻ từ xác thực xe vào |
-| **RFID RC522 (Cổng ra)** | Đầu đọc thẻ RFID | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SDA (SS): 15`** | Đọc thẻ từ xác thực xe ra & tính tiền |
-| **HC-SR04 (Ô đỗ Slot 1)** | Cảm biến siêu âm | `Trig: 13`, `Echo: 12` | Đo khoảng cách phát hiện xe tại Slot 1 |
-| **HC-SR04 (Ô đỗ Slot 2)** | Cảm biến siêu âm | `Trig: 14`, `Echo: 27` | Đo khoảng cách phát hiện xe tại Slot 2 |
-| **DHT11** | Cảm biến nhiệt độ & độ ẩm | `Data: 2` | Kích hoạt kịch bản Báo cháy / Xả trạm khẩn cấp khi nhiệt độ cao |
-| **KY-009 RGB (Slot 1)** | Module LED RGB | `R: 16`, `G: 17`, `GND: GND`| Báo trạng thái Slot 1 (Xanh lá: Trống / Vàng: Đặt trước / Đỏ: Có xe) |
-| **KY-009 RGB (Slot 2)** | Module LED RGB | `R: 33`, `G: 32`, `GND: GND`| Báo trạng thái Slot 2 (Xanh lá: Trống / Vàng: Đặt trước / Đỏ: Có xe) |
-| **Servo SG90 IN** | Động cơ Servo | `PWM: 25` | Đóng/Mở thanh chắn cổng vào |
-| **Servo SG90 OUT**| Động cơ Servo | `PWM: 26` | Đóng/Mở thanh chắn cổng ra |
-| **LCD 1602 I2C** | Màn hình | `SDA: 21`, `SCL: 22` | Hiển thị thông báo, mã thẻ và số chỗ trống |
-| **Buzzer** | Còi báo | `Pin 0` | Phản hồi âm thanh khi quẹt thẻ / Báo động khẩn cấp |
+| **ESP32 DevKit V1** | Vi điều khiển | — | Bộ xử lý trung tâm, kết nối Wi-Fi **2.4GHz** & MQTT |
+| **RFID RC522 (IN)** | Đầu đọc thẻ | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SS/SDA: 5`** | Quẹt thẻ khách vãng lai cổng VÀO |
+| **RFID RC522 (OUT)** | Đầu đọc thẻ | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SS/SDA: 15`** | Quẹt thẻ khách vãng lai cổng RA |
+| **HC-SR04 (Slot 1)** | Cảm biến siêu âm | `TRIG: 13`, `ECHO: 34` | Phát hiện xe tại Slot 1 (ngưỡng `< 10 cm`) |
+| **HC-SR04 (Slot 2)** | Cảm biến siêu âm | `TRIG: 14`, `ECHO: 35` | Phát hiện xe tại Slot 2 (ngưỡng `< 10 cm`) |
+| **Cảm biến lửa** | Cảm biến hồng ngoại | `VCC: 3.3V`, `GND: GND`, **`DO: 27`** *(bỏ trống `AO`)* | Phát hiện tia lửa (kích mức `LOW`, `INPUT_PULLUP`) |
+| **KY-009 RGB (Slot 1)** | LED RGB 3 trạng thái | `R: 16`, `G: 17`, `GND: GND` | Báo trạng thái Slot 1 (Xanh / Vàng / Đỏ) |
+| **KY-009 RGB (Slot 2)** | LED RGB 3 trạng thái | `R: 33`, `G: 32`, `GND: GND` | Báo trạng thái Slot 2 (Xanh / Vàng / Đỏ) |
+| **Servo SG90 (IN)** | Động cơ Servo | `PWM: 25` | Barrier cổng VÀO (`Đóng: 0°` · `Mở: 90°`) |
+| **Servo SG90 (OUT)** | Động cơ Servo | `PWM: 26` | Barrier cổng RA (`Đóng: 180°` · `Mở: 90°`) |
+| **LCD 1602 I2C** | Màn hình hiển thị | `SDA: 21`, `SCL: 22` | Hiển thị số xe, trạng thái lửa, thông báo thẻ/PIN (địa chỉ `0x27` hoặc `0x3F`) |
+| **Buzzer** | Còi báo | `Pin: 12` | Tiếng bíp xác thực, cảnh báo đỗ sai & hú báo cháy |
+
+### 3.3. Thay đổi về linh kiện
+
+- **Cảm biến lửa vs DHT11:** Hệ thống bản mới đã thay cảm biến nhiệt độ DHT11 cũ bằng module cảm biến lửa trên chân `GPIO 27` để phản ứng tức thời hơn khi mô phỏng cháy bằng bật lửa.
+- Thay DHT11 thành cảm biến lửa vì chờ DHT11 đạt đến ngưỡng nhiệt độ báo cháy sẽ mất một khoảng thời gian nhất định, thay vào đó cảm biến lửa có thể phát hiện ngọn lửa ngay tức thì. Vì vậy sử dụng cảm biến lửa sẽ an toàn hơn.
 
 ---
 
-Thư Viện Hình Ảnh Dự Án
+## 4. Thư Viện Hình Ảnh Linh Kiện
 
-| 1. ESP32 Devkit V1 | 2. RFID RC522  | 3. HC-SR04 | 4. DHT11 |
+| 1. ESP32 DevKit V1 | 2. RFID RC522 | 3. HC-SR04 | 4. Cảm biến lửa |
 | :---: | :---: | :---: | :---: |
-| <img width="100%" src="https://github.com/user-attachments/assets/6c3218fa-9bf8-40f7-a460-95329e9f7be1"  /> | <img width="100%" src="https://github.com/user-attachments/assets/d34d79f6-f44f-48aa-87a5-9f69e9fb5c1e"  /> | <img width="100%" src="https://github.com/user-attachments/assets/af1ace36-b7ef-4aa8-9838-ff1983bd36ef" /> | <img width="50%" src="https://github.com/user-attachments/assets/dd7a3be6-08e5-4544-a3e7-3cbebb487833" /> |
+| <img width="100%" src="https://github.com/user-attachments/assets/6c3218fa-9bf8-40f7-a460-95329e9f7be1" alt="ESP32 DevKit V1" /> | <img width="100%" src="https://github.com/user-attachments/assets/d34d79f6-f44f-48aa-87a5-9f69e9fb5c1e" alt="RFID RC522" /> | <img width="100%" src="https://github.com/user-attachments/assets/af1ace36-b7ef-4aa8-9838-ff1983bd36ef" alt="HC-SR04" /> | <img width="100%" src="https://github.com/user-attachments/assets/19523dd3-4eb1-4108-a818-53688c3157b9" /> |
 
-| 5. Module led RGB | 6. Servo SG90 | 7. LCD 1602 I2C | 8. Buzzer cảnh báo |
+| 5. Module LED RGB KY-009 | 6. Servo SG90 | 7. LCD 1602 I2C | 8. Buzzer cảnh báo |
 | :---: | :---: | :---: | :---: |
-| <img width="100%" src="https://github.com/user-attachments/assets/36558aff-7b20-4271-83fc-7265cd71a886" /> | <img width="100%" src="https://github.com/user-attachments/assets/d47ab87e-b3ff-437a-8ab5-c6640e55371b"/> | <img width="100%" src="https://github.com/user-attachments/assets/f18101f2-e105-4c1a-b39e-5cfd38cf8b1e"/> | <img width="100%" src="https://github.com/user-attachments/assets/4630b5b6-5509-4ce8-8792-2f8421c9caf1"/> |
+| <img width="100%" src="https://github.com/user-attachments/assets/36558aff-7b20-4271-83fc-7265cd71a886" alt="Module LED RGB" /> | <img width="100%" src="https://github.com/user-attachments/assets/d47ab87e-b3ff-437a-8ab5-c6640e55371b" alt="Servo SG90" /> | <img width="100%" src="https://github.com/user-attachments/assets/f18101f2-e105-4c1a-b39e-5cfd38cf8b1e" alt="LCD 1602 I2C" /> | <img width="100%" src="https://github.com/user-attachments/assets/4630b5b6-5509-4ce8-8792-2f8421c9caf1" alt="Buzzer cảnh báo" /> |
+
+- Ngoài các linh kiện trên, hệ thống còn sử dụng bộ nguồn ngoài (adapter 5V/2A) để cung cấp dòng điện ổn định và tránh tình trạng sụt áp khi vận hành.
+-  
+---
 
 
-## 4. Cấu Trúc MQTT Topics
+## 5. Giao Thức MQTT & Trao Đổi Dữ Liệu
 
-- `smartpark/slots/status` `(Publish)`: Gửi trạng thái real-time của các ô đỗ (`JSON`).
-- `smartpark/barrier/cmd` `(Subscribe)`: Nhận lệnh đóng/mở barrier thủ công từ Node-RED.
-- `smartpark/reservation` `(Subscribe)`: Nhận lệnh giữ chỗ cho người dùng.
-- `smartpark/alert` `(Publish/Subscribe)`: Kênh cảnh báo sự cố khẩn cấp / Đỗ sai vị trí.
+<img width="494" height="529" alt="image" src="https://github.com/user-attachments/assets/ffbefe48-2552-4ec8-8d9b-5f429ae0fa47" />
+
+
+### 5.1. Cấu hình kết nối Broker
+
+- **Địa chỉ máy chủ (Broker):** broker.emqx.io
+- **Cổng kết nối (Port):** 1883 
+- **Định danh thiết bị:** Tự động sinh duy nhất theo địa chỉ MAC của từng bo mạch ESP32 để tránh xung đột phiên kết nối
+- **Bộ nhớ đệm gói tin:** Mở rộng lên 512 byte để đảm bảo truyền trọn vẹn dữ liệu trạng thái mà không bị cắt hoặc mất tin
+
+### 5.2. Danh sách các kênh truyền
+
+| Kênh truyền (Topic) | Chiều (từ phía ESP32) | Chức năng |
+| :--- | :---: | :--- |
+| smartpark/slots/status | Gửi lên | Cập nhật trạng thái toàn bãi xe mỗi 5 giây và ngay khi có thay đổi |
+| smartpark/barrier/cmd | Nhận về | Nhận lệnh đóng hoặc mở thanh chắn thủ công từ giao diện quản lý |
+| smartpark/reservation | Nhận về | Nhận yêu cầu đặt giữ chỗ kèm biển số, mã PIN hoặc hủy giữ chỗ |
+| smartpark/pin | Nhận về | Nhận mã PIN 4 số từ người dùng để xác thực mở cổng vào và ra |
+| smartpark/alert | Gửi và nhận | Trao đổi cảnh báo sự cố khẩn cấp, vi phạm đỗ xe và lệnh bật/tắt xả trạm |
+
+### 5.3. Nội dung dữ liệu trao đổi trên từng kênh
+
+Các bản tin được đóng gói theo định dạng JSON gồm các nhóm thông tin sau:
+
+#### Cập nhật trạng thái bãi xe (smartpark/slots/status)
+
+- **Trạng thái từng ô đỗ:** Ghi nhận ô số 1 và ô số 2 đang trống, đã đặt trước hay đã có xe đỗ.
+- **Thông tin giữ chỗ:** Lưu biển số xe và mã PIN đang gắn với ô được đặt trước (để trống nếu không có lượt đặt).
+- **Thống kê sức chứa:** Tổng số ô của bãi và số ô hiện còn trống để hiển thị nhanh trên giao diện.
+- **Cảm biến lửa:** Báo trạng thái an toàn hoặc đang phát hiện tia lửa tại bãi xe.
+- **Bộ đếm lượt xe:** Tổng hợp số lượt xe đã vào và đã ra khỏi bãi.
+- **Chế độ khẩn cấp:** Cho biết hệ thống đang vận hành bình thường hay đang trong trạng thái xả trạm báo cháy.
+- **Lượt xác thực gần nhất:** Lưu mã thẻ RFID hoặc mã PIN vừa sử dụng cùng thông tin cổng vào/ra tương ứng.
+
+#### Điều khiển thanh chắn thủ công (smartpark/barrier/cmd)
+
+- **Cổng điều khiển:** Chỉ định thao tác cho cổng vào, cổng ra hoặc đồng thời cả hai cổng.
+- **Lệnh thao tác:** Mở hoặc đóng thanh chắn; thanh chắn giữ nguyên vị trí cho tới khi nhận được lệnh tiếp theo từ giao diện quản lý.
+
+#### Đặt chỗ và hủy giữ chỗ (smartpark/reservation)
+
+- **Loại yêu cầu:** Đăng ký giữ chỗ mới hoặc hủy lượt giữ chỗ đang chờ.
+- **Vị trí ô đỗ:** Chọn ô số 1 hoặc ô số 2 trong bãi.
+- **Thông tin xác nhận:** Biển số xe và mã PIN 4 số được sinh tự động để gửi qua email khách hàng.
+- **Thời gian giữ chỗ:** Thời lượng chờ tính bằng giây; hết thời hạn mà xe chưa vào bãi thì hệ thống tự hủy và trả ô về trạng thái trống.
+
+#### Xác thực mở cổng bằng mã PIN (smartpark/pin)
+
+- **Cổng xác thực:** Xác định yêu cầu mở cổng vào (nhận xe đặt trước) hoặc cổng ra (hoàn tất lượt gửi và giải phóng ô đỗ).
+- **Mã xác nhận:** Chuỗi 4 chữ số người dùng nhập theo email đã nhận khi đặt chỗ.
+
+#### Cảnh báo sự cố và chế độ khẩn cấp (smartpark/alert)
+
+- **Chiều từ ESP32 gửi lên:** Thông báo kèm nội dung chi tiết khi phát hiện tia lửa báo cháy, khi có xe chiếm vào ô đã đặt trước mà chưa xác thực mã PIN (kèm số thứ tự ô), hoặc khi người dùng nhập sai mã PIN, mã đã hết hạn, mã đã dùng để vào bãi hay chưa vào bãi đã yêu cầu ra.
+- **Chiều từ Node-RED gửi xuống:** Lệnh bật chế độ xả trạm khẩn cấp (mở đồng loạt cả hai cổng và hú còi liên tục) hoặc lệnh tắt báo động để đưa hệ thống về trạng thái vận hành bình thường.
+
+## 9. Giao Diện Node-RED Dashboard
+
+Dashboard (`/ui`) được chia thành 5 khu vực trực quan, tương thích cả máy tính lẫn điện thoại:
+
+| Khu vực | Chức năng chính |
+| :--- | :--- |
+| **1. Sơ đồ bãi xe Real-time** | Thẻ trực quan Slot 1 & Slot 2 đổi màu theo trạng thái (Xanh: `TRỐNG`, Vàng: `ĐÃ ĐẶT TRƯỚC` kèm biển số + PIN, Đỏ: `CÓ XE`), kèm banner cảnh báo đỏ khi xả trạm khẩn cấp. |
+| **2. Thống kê & An toàn** | Hiển thị trạng thái **Cảm biến lửa** (`An toàn` màu xanh / `PHÁT HIỆN LỬA!` màu đỏ), số chỗ trống (`free / 2`) và tổng lượt xe `Vào | Ra`. |
+| **3. Đặt chỗ trước (Gửi Mã PIN qua Gmail)** | Form nhập Biển số xe, Slot (1/2), Thời gian giữ chỗ (giây), Email nhận mã PIN; tự hiển thị vé vừa cấp; có nút **Hủy đặt Slot 1 / Slot 2**. |
+| **4. Nhập Mã PIN Mở Cổng** | Ô nhập mã PIN 4 số kèm 2 nút **Mở Cổng VÀO (IN)** / **Mở Cổng RA (OUT)**, hiển thị mã xác thực và chi tiết lượt gần nhất. |
+| **5. Điều khiển Cổng & Khẩn cấp** | 4 nút mở/đóng thủ công từng cổng (giữ nguyên trạng thái) và 2 nút **XẢ TRẠM KHẨN CẤP** / **Tắt Báo Động**, kết hợp popup thông báo (`ui_toast`) khi có vi phạm/sự cố. |
 
 ---
 
-## 5. Giao Diện Quản Lý Node-RED Dashboard
+## 10. Kết quả 
 
-Giao diện điều khiển trung tâm được thiết kế tương thích trên cả máy tính và thiết bị di động với các vùng chức năng:
-1. **Sơ đồ bãi xe thời gian thực (Interactive Map):** Hiển thị ô xanh (Trống), ô vàng (Đã đặt trước) và ô đỏ (Có xe).
-2. **Bảng quản lý thẻ & Đặt chỗ:** Cho phép nhập UID thẻ đặt trước vị trí đỗ, hủy đặt chỗ khi hết hạn.
-3. **Bộ đếm & Thống kê (Analytics Panel):** Hiển thị tổng số chỗ, số chỗ còn trống, đếm lượt xe ra/vào trong ngày.
-4. **Hệ thống Điều khiển Khẩn cấp (Emergency Control):** Nút kích hoạt mở cưỡng chế toàn bộ rào chắn và hiển thị cảnh báo nhiệt độ cao từ DHT11.
+### Mô hình sau khi hoàn thành
+
+https://github.com/user-attachments/assets/fc5a18ea-9feb-4600-b95f-bd9be9d0799c
+
+### Giao diện dashboard
+
+<img width="1366" height="642" alt="image" src="https://github.com/user-attachments/assets/939bc7e0-053e-4431-9ceb-1cf77c21857d" />
+
+
+### TC01: Xe vào/ra bằng RFID
+
+- **Thao tác:** Quẹt thẻ tại RC522 IN → đặt vật trước HC-SR04 → quẹt tại RC522 OUT.
+- **Kết quả kỳ vọng:** Bíp 1 tiếng, Servo IN mở `5 s`, Slot đổi sang Đỏ trên LED & Web; khi ra Servo OUT mở `5 s` và trả về Xanh.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/805dd9b7-bcbd-437a-8fc9-d0cfafcc0bed
 
 ---
 
+### TC02: Chặn vào khi quẹt trùng thẻ
+
+- **Thao tác:** Quẹt cùng 1 thẻ 2 lần liên tiếp ở cổng IN.
+- **Kết quả kỳ vọng:** Còi báo 3 tiếng, LCD hiện `Loi: Xe da vao!`, cổng không mở.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/6f2211d9-458a-43a4-9dfa-452874bc72a8
+
+---
+
+### TC03: Đặt chỗ & gửi mã PIN qua Gmail
+
+- **Thao tác:** Nhập biển số, Slot 1, thời gian giữ chỗ `120 s`, Gmail bất kỳ → bấm **Đặt chỗ & Gửi PIN**.
+- **Kết quả kỳ vọng:** Slot 1 đổi Vàng trên LED & Dashboard; nhận đúng email chứa mã PIN 4 số (kiểm tra cả Spam lần đầu).
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/861fafcc-8dc3-4fb9-b49d-cf118b623381
+
+---
+
+### TC04: Nhập PIN mở cổng IN / OUT
+
+- **Thao tác:** Nhập mã PIN hợp lệ vào mục 4 → bấm **Mở Cổng VÀO (IN)** (và sau đó **Mở Cổng RA (OUT)**).
+- **Kết quả kỳ vọng:** Bíp gọn, Servo nâng dứt khoát đủ **`5 s`** không rung/giật, không tự đóng sớm; lúc OUT ô trở về Xanh.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/07070930-3c8e-4722-ab76-b6f1e7edff2c
+
+- **Khi nhập sai mã pin:**
+**Video demo:**
+
+https://github.com/user-attachments/assets/6cf4135a-fd92-41e6-9da7-fde02541b8bf
+
+---
+
+### TC05: Tự động hủy đặt chỗ quá hạn
+
+- **Thao tác:** Đặt chỗ với `duration = 10` giây và không nhập PIN.
+- **Kết quả kỳ vọng:** Sau `10 s`, LED Slot tắt vàng về xanh lá, Dashboard tự chuyển về `TRỐNG`.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/85c418a0-6f62-4fd7-bfcf-5970b68e3eea
+
+---
+
+### TC06: Chống đỗ sai vị trí (Anti-Poaching)
+
+- **Thao tác:** Đặt Slot 1 nhưng đưa xe vào chắn HC-SR04 Slot 1 khi chưa nhập PIN.
+- **Kết quả kỳ vọng:** Còi kêu 3 tiếng, LCD hiện `SAI CHO SLOT 1`, Dashboard hiện popup đỏ `VI PHẠM ĐỖ XE`.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/43220633-8c64-4532-9879-95c02ddfc8ce
+
+---
+
+### TC07: Báo cháy & Xả trạm khẩn cấp
+
+- **Thao tác:** Đưa bật lửa cách cảm biến lửa `10–20 cm` trong hơn `1 s`.
+- **Kết quả kỳ vọng:** 2 Servo đồng loạt mở `90°`, còi hú liên tục, LCD hiện `!! BAO CHAY !!`, Web hiện `PHÁT HIỆN LỬA!` + banner đỏ.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/30a49aad-b7ab-4da3-b391-dfef80810c76
+
+---
+
+### TC08: Khôi phục sau báo cháy
+
+- **Thao tác:** Dập tắt lửa → bấm **Tắt Báo Động** trên Dashboard.
+- **Kết quả kỳ vọng:** Còi tắt, 2 cổng đóng lại, LCD & Dashboard trở về trạng thái bình thường.
+
+**Video demo:**
+
+https://github.com/user-attachments/assets/9f05002b-ad00-453a-a79b-cd3ec5308ae1
+
+---
+
+### TC09: Các nút bấm chủ động
+- **Thao tác:** Có thể chủ động bật tắt dào chắn trên dashboard.
+- 
+**Video demo:**
+
+https://github.com/user-attachments/assets/c0f768c2-dfda-43fa-a103-10d4e77dd332
+
+---
+
+## 12. Hạn Chế Hiện Tại & Hướng Phát Triển
+
+### Hạn chế hiện tại
+- Sử dụng broker công cộng `broker.emqx.io` không mã hóa TLS / tài khoản xác thực nên có nguy cơ trùng tên topic khi triển khai rộng.
+- Chưa tách riêng giao diện khách đặt chỗ (`/dat-cho`) khỏi giao diện quản trị (`/ui`), nên khi quét QR khách vẫn thấy nút điều khiển cổng thủ công và báo động.
+- Dữ liệu lịch sử ra/vào và doanh thu đang lưu trên RAM (mất khi mất điện ESP32).
+
+### Hướng phát triển tiếp theo
+- **Tách phân quyền `/dat-cho` & Admin:** Tạo endpoint HTTP riêng trên Node-RED cho khách quét mã QR (chỉ xem ô trống, đặt chỗ và nhập PIN); bảo vệ `/ui` bằng tài khoản quản trị.
+- **Bảo mật kết nối:** Chuyển sang **HiveMQ Cloud** (hoặc EMQX Serverless) có username/password và TLS (`port 8883`), đồng thời thêm tiền tố topic riêng.
+- **Cơ sở dữ liệu & Tính phí tự động:** Lưu lịch sử xe vào/ra, biển số, thời gian đỗ vào **SQLite / MongoDB / Google Sheets** để xuất báo cáo và tự tính tiền gửi xe.
+- **Nhận diện biển số tự động (ALPR):** Tích hợp **ESP32-CAM** hoặc camera ngoài để tự đối chiếu biển số đặt trước khi xe tới cổng.
+- **Mở rộng quy mô:** Thiết kế lại theo mô hình đa nút (nhiều ESP32 theo từng tầng/khu vực) và kết nối bộ nguồn dự phòng (UPS) khi mất điện lưới.
+
+---
