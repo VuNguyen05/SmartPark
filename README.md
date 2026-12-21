@@ -20,14 +20,10 @@
 2. [Tính Sáng Tạo & Điểm Mới](#2-tính-sáng-tạo--điểm-mới)
 3. [Kiến Trúc Hệ Thống & Sơ Đồ Kết Nối](#3-kiến-trúc-hệ-thống--sơ-đồ-kết-nối)
 4. [Thư Viện Hình Ảnh Linh Kiện](#4-thư-viện-hình-ảnh-linh-kiện)
-5. [Giao Thức MQTT & Đặc Tả Gói Tin JSON](#5-giao-thức-mqtt--đặc-tả-gói-tin-json)
-6. [Luồng Hoạt Động Chi Tiết](#6-luồng-hoạt-động-chi-tiết)
-7. [Cấu Trúc Dự Án & Thư Viện](#7-cấu-trúc-dự-án--thư-viện)
-8. [Hướng Dẫn Cài Đặt & Triển Khai](#8-hướng-dẫn-cài-đặt--triển-khai)
-9. [Giao Diện Node-RED Dashboard](#9-giao-diện-node-red-dashboard)
-10. [Kịch Bản Kiểm Thử (Test Cases)](#10-kịch-bản-kiểm-thử-test-cases)
-11. [Các Lỗi Thường Gặp & Cách Khắc Phục](#11-các-lỗi-thường-gặp--cách-khắc-phục)
-12. [Hạn Chế Hiện Tại & Hướng Phát Triển](#12-hạn-chế-hiện-tại--hướng-phát-triển)
+5. [Giao Thức MQTT & Trao đổi dữ liệu](#5-giao-thức-mqtt--đặc-tả-gói-tin-json)
+6. [Giao Diện Node-RED Dashboard](#6-giao-diện-node-red-dashboard)
+7. [Kết quả](#7-kết-quả)
+8. [Hạn Chế Hiện Tại & Hướng Phát Triển](#8-hạn-chế-hiện-tại--hướng-phát-triển)
 
 ---
 
