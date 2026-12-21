@@ -330,4 +330,22 @@ https://github.com/user-attachments/assets/c0f768c2-dfda-43fa-a103-10d4e77dd332
 
 ## 8. Hạn Chế Hiện Tại & Hướng Phát Triển
 
+### 8.1. Hạn chế hiện tại
+
+- **Quy mô mô hình còn nhỏ:** Hệ thống mới triển khai trên 2 ô đỗ xe với một cặp cổng vào và ra duy nhất
+- **Bảo mật kết nối MQTT chưa cao:** Hệ thống đang sử dụng máy chủ MQTT công cộng (broker.emqx.io, cổng 1883) không mã hóa và không yêu cầu tài khoản xác thực, nên có nguy cơ trùng tên kênh truyền hoặc bị thiết bị lạ gửi lệnh điều khiển trái phép.
+- **Lưu trữ dữ liệu mang tính tạm thời:** Danh sách xe trong bãi, thông tin đặt chỗ và bộ đếm lượt ra/vào hiện chỉ lưu trên bộ nhớ tạm của vi điều khiển nên sẽ bị mất khi ngắt nguồn hoặc khởi động lại hệ thống; chưa hỗ trợ tra cứu lịch sử gửi xe.
+- **Thiếu bàn phím vật lý và cảm biến chống kẹt tại cổng:** Việc nhập mã PIN hiện thực hiện trực tiếp trên giao diện Dashboard thay vì bàn phím cứng đặt ngay tại cổng vào và cổng ra; ngoài ra, thanh chắn đóng tự động sau 5 giây chưa có cảm biến vật cản bên dưới nên có thể hạ trúng khi xe di chuyển chậm.
+- **Giới hạn của cảm biến lửa đơn lẻ và nguồn dự phòng:** Cảm biến lửa hồng ngoại chỉ nhận diện được tia lửa hở trong tầm ngắn và dễ bị nhiễu bởi ánh sáng mạnh hoặc nắng gắt, chưa phát hiện sớm được khói hay sự gia tăng nhiệt độ âm ỉ trước khi bùng cháy; dù đã trang bị bộ nguồn ngoài 5V/2A ổn định, hệ thống vẫn chưa có nguồn điện dự phòng khi mất điện lưới.
+- **Chưa tự động hóa khâu đối chiếu biển số và tính phí:** Biển số xe mới chỉ nhập thủ công để ghi chú kèm lượt đặt chỗ, chưa có cơ chế tự động kiểm tra xe vào đúng biển số đã đăng ký hay tính tiền gửi xe theo thời gian thực.
+
+### 8.2. Hướng phát triển
+
+- **Nâng cấp bảo mật và máy chủ MQTT riêng:** Chuyển sang máy chủ MQTT có xác thực tài khoản và mã hóa TLS (như HiveMQ Cloud hoặc EMQX tự triển khai), đồng thời bổ sung tiền tố định danh riêng cho từng kênh truyền dữ liệu.
+- **Tích hợp cơ sở dữ liệu và tính phí tự động:** Kết nối hệ thống với cơ sở dữ liệu (như SQLite, MongoDB hoặc Google Sheets) để lưu trữ bền vững lịch sử xe vào/ra, thông tin đặt trước, tự động tính cước theo thời lượng gửi xe và xuất báo cáo doanh thu.
+- **Hoàn thiện an toàn phần cứng tại cổng:** Bổ sung bàn phím ma trận để khách nhập mã PIN trực tiếp tại làn xe, lắp thêm cảm biến hồng ngoại chống kẹt dưới thanh chắn trước khi tự động đóng và tích hợp bộ lưu điện dự phòng nhằm duy trì hoạt động khi mất điện.
+- **Kết hợp đa cảm biến báo cháy và cảnh báo đa kênh:** Phối hợp cảm biến lửa hiện có với cảm biến khói/khí gas và cảm biến nhiệt độ để phát hiện sớm nguy cơ hỏa hoạn đồng thời giảm báo động giả; mở rộng kênh gửi cảnh báo khẩn cấp qua email, thông báo đẩy hoặc Telegram cho ban quản lý.
+- **Nhận diện biển số tự động và mở rộng quy mô:** Tích hợp camera (như ESP32-CAM hoặc camera IP kết hợp mô hình nhận diện biển số) để tự động đối chiếu với biển số đã đặt trước và mở cổng; thiết kế hệ thống theo mô hình nhiều nút vi điều khiển để quản lý nhiều khu vực hoặc nhiều tầng đỗ.
+- **Phát triển ứng dụng di động và thanh toán không tiền mặt:** Xây dựng ứng dụng di động hiển thị sơ đồ chỉ dẫn tới ô trống, đếm ngược thời gian giữ chỗ và tích hợp thanh toán trực tuyến trước khi xe rời bãi.
+
 ---
