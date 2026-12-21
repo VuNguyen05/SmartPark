@@ -211,8 +211,7 @@ https://github.com/user-attachments/assets/fc5a18ea-9feb-4600-b95f-bd9be9d0799c
 
 ### 2. Giao diện dashboard
 
-<img width="1366" height="642" alt="image" src="https://github.com/user-attachments/assets/939bc7e0-053e-4431-9ceb-1cf77c21857d" />
-
+<img width="1366" height="645" alt="image" src="https://github.com/user-attachments/assets/9b0551fd-cb72-46ed-90cc-034a274743e3" />
 
 ### 3. Xe vào/ra bằng RFID
 
