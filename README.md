@@ -125,6 +125,8 @@ flowchart TB
 ### 3.3. Thay đổi về linh kiện
 
 - **Cảm biến lửa vs DHT11:** Hệ thống bản mới đã thay cảm biến nhiệt độ DHT11 cũ bằng module cảm biến lửa trên chân `GPIO 27` để phản ứng tức thời hơn khi mô phỏng cháy bằng bật lửa.
+
+  
 - Thay DHT11 thành cảm biến lửa vì chờ DHT11 đạt đến ngưỡng nhiệt độ báo cháy sẽ mất một khoảng thời gian nhất định, thay vào đó cảm biến lửa có thể phát hiện ngọn lửa ngay tức thì. Vì vậy sử dụng cảm biến lửa sẽ an toàn hơn.
 
 ---
@@ -140,7 +142,8 @@ flowchart TB
 | <img width="100%" src="https://github.com/user-attachments/assets/36558aff-7b20-4271-83fc-7265cd71a886" alt="Module LED RGB" /> | <img width="100%" src="https://github.com/user-attachments/assets/d47ab87e-b3ff-437a-8ab5-c6640e55371b" alt="Servo SG90" /> | <img width="100%" src="https://github.com/user-attachments/assets/f18101f2-e105-4c1a-b39e-5cfd38cf8b1e" alt="LCD 1602 I2C" /> | <img width="100%" src="https://github.com/user-attachments/assets/4630b5b6-5509-4ce8-8792-2f8421c9caf1" alt="Buzzer cảnh báo" /> |
 
 - Ngoài các linh kiện trên, hệ thống còn sử dụng bộ nguồn ngoài (adapter 5V/2A) để cung cấp dòng điện ổn định và tránh tình trạng sụt áp khi vận hành.
--  
+
+  
 ---
 
 
@@ -202,7 +205,7 @@ flowchart TB
 - **Chiều từ ESP32 gửi lên:** Thông báo kèm nội dung chi tiết khi phát hiện tia lửa báo cháy, khi có xe chiếm vào ô đã đặt trước mà chưa xác thực mã PIN (kèm số thứ tự ô), hoặc khi người dùng nhập sai mã PIN, mã đã hết hạn, mã đã dùng để vào bãi hay chưa vào bãi đã yêu cầu ra.
 - **Chiều từ Node-RED gửi xuống:** Lệnh bật chế độ xả trạm khẩn cấp (mở đồng loạt cả hai cổng và hú còi liên tục) hoặc lệnh tắt báo động để đưa hệ thống về trạng thái vận hành bình thường.
 
-## 9. Giao Diện Node-RED Dashboard
+## 6. Giao Diện Node-RED Dashboard
 
 Dashboard (`/ui`) được chia thành 5 khu vực trực quan, tương thích cả máy tính lẫn điện thoại:
 
@@ -216,18 +219,18 @@ Dashboard (`/ui`) được chia thành 5 khu vực trực quan, tương thích c
 
 ---
 
-## 10. Kết quả 
+## 7. Kết quả 
 
-### Mô hình sau khi hoàn thành
+### 1. Mô hình sau khi hoàn thành
 
 https://github.com/user-attachments/assets/fc5a18ea-9feb-4600-b95f-bd9be9d0799c
 
-### Giao diện dashboard
+### 2. Giao diện dashboard
 
 <img width="1366" height="642" alt="image" src="https://github.com/user-attachments/assets/939bc7e0-053e-4431-9ceb-1cf77c21857d" />
 
 
-### TC01: Xe vào/ra bằng RFID
+### 3. Xe vào/ra bằng RFID
 
 - **Thao tác:** Quẹt thẻ tại RC522 IN → đặt vật trước HC-SR04 → quẹt tại RC522 OUT.
 - **Kết quả kỳ vọng:** Bíp 1 tiếng, Servo IN mở `5 s`, Slot đổi sang Đỏ trên LED & Web; khi ra Servo OUT mở `5 s` và trả về Xanh.
@@ -238,7 +241,7 @@ https://github.com/user-attachments/assets/805dd9b7-bcbd-437a-8fc9-d0cfafcc0bed
 
 ---
 
-### TC02: Chặn vào khi quẹt trùng thẻ
+### 4. Chặn vào khi quẹt trùng thẻ
 
 - **Thao tác:** Quẹt cùng 1 thẻ 2 lần liên tiếp ở cổng IN.
 - **Kết quả kỳ vọng:** Còi báo 3 tiếng, LCD hiện `Loi: Xe da vao!`, cổng không mở.
@@ -249,7 +252,7 @@ https://github.com/user-attachments/assets/6f2211d9-458a-43a4-9dfa-452874bc72a8
 
 ---
 
-### TC03: Đặt chỗ & gửi mã PIN qua Gmail
+### 5. Đặt chỗ & gửi mã PIN qua Gmail
 
 - **Thao tác:** Nhập biển số, Slot 1, thời gian giữ chỗ `120 s`, Gmail bất kỳ → bấm **Đặt chỗ & Gửi PIN**.
 - **Kết quả kỳ vọng:** Slot 1 đổi Vàng trên LED & Dashboard; nhận đúng email chứa mã PIN 4 số (kiểm tra cả Spam lần đầu).
@@ -260,7 +263,7 @@ https://github.com/user-attachments/assets/861fafcc-8dc3-4fb9-b49d-cf118b623381
 
 ---
 
-### TC04: Nhập PIN mở cổng IN / OUT
+### 6. Nhập PIN mở cổng IN / OUT
 
 - **Thao tác:** Nhập mã PIN hợp lệ vào mục 4 → bấm **Mở Cổng VÀO (IN)** (và sau đó **Mở Cổng RA (OUT)**).
 - **Kết quả kỳ vọng:** Bíp gọn, Servo nâng dứt khoát đủ **`5 s`** không rung/giật, không tự đóng sớm; lúc OUT ô trở về Xanh.
@@ -276,7 +279,7 @@ https://github.com/user-attachments/assets/6cf4135a-fd92-41e6-9da7-fde02541b8bf
 
 ---
 
-### TC05: Tự động hủy đặt chỗ quá hạn
+### 7. Tự động hủy đặt chỗ quá hạn
 
 - **Thao tác:** Đặt chỗ với `duration = 10` giây và không nhập PIN.
 - **Kết quả kỳ vọng:** Sau `10 s`, LED Slot tắt vàng về xanh lá, Dashboard tự chuyển về `TRỐNG`.
@@ -287,7 +290,7 @@ https://github.com/user-attachments/assets/85c418a0-6f62-4fd7-bfcf-5970b68e3eea
 
 ---
 
-### TC06: Chống đỗ sai vị trí (Anti-Poaching)
+### 8. Chống đỗ sai vị trí (Anti-Poaching)
 
 - **Thao tác:** Đặt Slot 1 nhưng đưa xe vào chắn HC-SR04 Slot 1 khi chưa nhập PIN.
 - **Kết quả kỳ vọng:** Còi kêu 3 tiếng, LCD hiện `SAI CHO SLOT 1`, Dashboard hiện popup đỏ `VI PHẠM ĐỖ XE`.
@@ -298,7 +301,7 @@ https://github.com/user-attachments/assets/43220633-8c64-4532-9879-95c02ddfc8ce
 
 ---
 
-### TC07: Báo cháy & Xả trạm khẩn cấp
+### 9. Báo cháy & Xả trạm khẩn cấp
 
 - **Thao tác:** Đưa bật lửa cách cảm biến lửa `10–20 cm` trong hơn `1 s`.
 - **Kết quả kỳ vọng:** 2 Servo đồng loạt mở `90°`, còi hú liên tục, LCD hiện `!! BAO CHAY !!`, Web hiện `PHÁT HIỆN LỬA!` + banner đỏ.
@@ -309,7 +312,7 @@ https://github.com/user-attachments/assets/30a49aad-b7ab-4da3-b391-dfef80810c76
 
 ---
 
-### TC08: Khôi phục sau báo cháy
+### 10. Khôi phục sau báo cháy
 
 - **Thao tác:** Dập tắt lửa → bấm **Tắt Báo Động** trên Dashboard.
 - **Kết quả kỳ vọng:** Còi tắt, 2 cổng đóng lại, LCD & Dashboard trở về trạng thái bình thường.
@@ -320,7 +323,7 @@ https://github.com/user-attachments/assets/9f05002b-ad00-453a-a79b-cd3ec5308ae1
 
 ---
 
-### TC09: Các nút bấm chủ động
+### 11. Các nút bấm chủ động
 - **Thao tác:** Có thể chủ động bật tắt dào chắn trên dashboard.
 - 
 **Video demo:**
@@ -329,18 +332,6 @@ https://github.com/user-attachments/assets/c0f768c2-dfda-43fa-a103-10d4e77dd332
 
 ---
 
-## 12. Hạn Chế Hiện Tại & Hướng Phát Triển
-
-### Hạn chế hiện tại
-- Sử dụng broker công cộng `broker.emqx.io` không mã hóa TLS / tài khoản xác thực nên có nguy cơ trùng tên topic khi triển khai rộng.
-- Chưa tách riêng giao diện khách đặt chỗ (`/dat-cho`) khỏi giao diện quản trị (`/ui`), nên khi quét QR khách vẫn thấy nút điều khiển cổng thủ công và báo động.
-- Dữ liệu lịch sử ra/vào và doanh thu đang lưu trên RAM (mất khi mất điện ESP32).
-
-### Hướng phát triển tiếp theo
-- **Tách phân quyền `/dat-cho` & Admin:** Tạo endpoint HTTP riêng trên Node-RED cho khách quét mã QR (chỉ xem ô trống, đặt chỗ và nhập PIN); bảo vệ `/ui` bằng tài khoản quản trị.
-- **Bảo mật kết nối:** Chuyển sang **HiveMQ Cloud** (hoặc EMQX Serverless) có username/password và TLS (`port 8883`), đồng thời thêm tiền tố topic riêng.
-- **Cơ sở dữ liệu & Tính phí tự động:** Lưu lịch sử xe vào/ra, biển số, thời gian đỗ vào **SQLite / MongoDB / Google Sheets** để xuất báo cáo và tự tính tiền gửi xe.
-- **Nhận diện biển số tự động (ALPR):** Tích hợp **ESP32-CAM** hoặc camera ngoài để tự đối chiếu biển số đặt trước khi xe tới cổng.
-- **Mở rộng quy mô:** Thiết kế lại theo mô hình đa nút (nhiều ESP32 theo từng tầng/khu vực) và kết nối bộ nguồn dự phòng (UPS) khi mất điện lưới.
+## 8. Hạn Chế Hiện Tại & Hướng Phát Triển
 
 ---
