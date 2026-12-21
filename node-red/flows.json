@@ -1,211 +1,15 @@
 [
     {
-        "id": "flow_smartpark",
+        "id": "a651f49205abcd99",
         "type": "tab",
         "label": "SmartPark IoT",
         "disabled": false,
         "info": "Dashboard quản lý bãi đỗ xe thông minh SmartPark-IoT (Cảm biến lửa + Gửi mã PIN qua Gmail)"
     },
     {
-        "id": "c8f63408ea7198dc",
-        "type": "ui_base",
-        "theme": {
-            "name": "theme-light",
-            "lightTheme": {
-                "default": "#0094CE",
-                "baseColor": "#0094CE",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "darkTheme": {
-                "default": "#097479",
-                "baseColor": "#097479",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
-            },
-            "customTheme": {
-                "name": "Untitled Theme 1",
-                "default": "#4B7930",
-                "baseColor": "#4B7930",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-            },
-            "themeState": {
-                "base-color": {
-                    "default": "#0094CE",
-                    "value": "#0094CE",
-                    "edited": false
-                },
-                "page-titlebar-backgroundColor": {
-                    "value": "#0094CE",
-                    "edited": false
-                },
-                "page-backgroundColor": {
-                    "value": "#fafafa",
-                    "edited": false
-                },
-                "page-sidebar-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "group-textColor": {
-                    "value": "#1bbfff",
-                    "edited": false
-                },
-                "group-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "group-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "widget-textColor": {
-                    "value": "#111111",
-                    "edited": false
-                },
-                "widget-backgroundColor": {
-                    "value": "#0094ce",
-                    "edited": false
-                },
-                "widget-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "base-font": {
-                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-                }
-            },
-            "angularTheme": {
-                "primary": "indigo",
-                "accents": "blue",
-                "warn": "red",
-                "background": "grey",
-                "palette": "light"
-            }
-        },
-        "site": {
-            "name": "Node-RED Dashboard",
-            "hideToolbar": "false",
-            "allowSwipe": "false",
-            "lockMenu": "false",
-            "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
-            "sizes": {
-                "sx": 48,
-                "sy": 48,
-                "gx": 6,
-                "gy": 6,
-                "cx": 6,
-                "cy": 6,
-                "px": 0,
-                "py": 0
-            }
-        }
-    },
-    {
-        "id": "406cb38b158879a0",
-        "type": "ui_tab",
-        "name": "Tab 1",
-        "icon": "dashboard",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "mqtt_broker_smartpark",
-        "type": "mqtt-broker",
-        "name": "EMQX Public Broker",
-        "broker": "broker.emqx.io",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
-    },
-    {
-        "id": "ui_tab_smartpark",
-        "type": "ui_tab",
-        "name": "SmartPark Dashboard",
-        "icon": "directions_car",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "ui_grp_map",
-        "type": "ui_group",
-        "name": "1. Sơ đồ bãi xe Real-time",
-        "tab": "ui_tab_smartpark",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui_grp_stats",
-        "type": "ui_group",
-        "name": "2. Thống kê & Môi trường",
-        "tab": "ui_tab_smartpark",
-        "order": 2,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "ui_grp_reserve",
-        "type": "ui_group",
-        "name": "3. Đặt chỗ trước (Reservation)",
-        "tab": "ui_tab_smartpark",
-        "order": 3,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "ui_grp_control",
-        "type": "ui_group",
-        "name": "4. Điều khiển Cổng & Khẩn cấp",
-        "tab": "ui_tab_smartpark",
-        "order": 4,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "ui_grp_pin",
-        "type": "ui_group",
-        "name": "5. Nhập Mã PIN Mở Cổng (Khách đặt chỗ)",
-        "tab": "ui_tab_smartpark",
-        "order": 4,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "mqtt_in_status",
+        "id": "ed17de1581a6aa1a",
         "type": "mqtt in",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Sub: slots/status",
         "topic": "smartpark/slots/status",
         "qos": "0",
@@ -216,15 +20,15 @@
         "y": 140,
         "wires": [
             [
-                "ui_tpl_map",
-                "fn_extract_stats"
+                "d762b8916b766ccf",
+                "3df9fd55bd84d830"
             ]
         ]
     },
     {
-        "id": "ui_tpl_map",
+        "id": "d762b8916b766ccf",
         "type": "ui_template",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_map",
         "name": "Interactive Map",
         "order": 1,
@@ -242,9 +46,9 @@
         ]
     },
     {
-        "id": "fn_extract_stats",
+        "id": "3df9fd55bd84d830",
         "type": "function",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Tách thông số & Lượt quét",
         "func": "const p = msg.payload || {};\nconst free = (p.free !== undefined && p.free !== null) ? p.free : '-';\nconst total = (p.total !== undefined && p.total !== null) ? p.total : 2;\nconst fireText = p.flame ? 'PHÁT HIỆN LỬA!' : (p.flame === false ? 'An toàn' : 'Chờ dữ liệu...');\nreturn [\n    { payload: fireText },\n    { payload: free + ' / ' + total },\n    { payload: 'Vào: ' + (p.entries || 0) + ' | Ra: ' + (p.exits || 0) },\n    { payload: p.last_uid || 'Chưa quét' },\n    { payload: p.last_gate || '---' }\n];",
         "outputs": 5,
@@ -252,26 +56,26 @@
         "y": 180,
         "wires": [
             [
-                "ui_txt_flame"
+                "e4d3439d54afdf36"
             ],
             [
-                "ui_txt_free"
+                "7443fa4b6a04e5b8"
             ],
             [
-                "ui_txt_io"
+                "4e7fad27687877c3"
             ],
             [
-                "ui_txt_last_uid"
+                "47a20c4ebeb02c8f"
             ],
             [
-                "ui_txt_last_gate"
+                "95bd835f61fbb900"
             ]
         ]
     },
     {
-        "id": "ui_txt_flame",
+        "id": "e4d3439d54afdf36",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_stats",
         "order": 1,
         "width": "6",
@@ -285,9 +89,9 @@
         "wires": []
     },
     {
-        "id": "ui_txt_free",
+        "id": "7443fa4b6a04e5b8",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_stats",
         "order": 2,
         "width": "3",
@@ -301,9 +105,9 @@
         "wires": []
     },
     {
-        "id": "ui_txt_io",
+        "id": "4e7fad27687877c3",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_stats",
         "order": 3,
         "width": "3",
@@ -317,9 +121,9 @@
         "wires": []
     },
     {
-        "id": "ui_txt_last_uid",
+        "id": "47a20c4ebeb02c8f",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_pin",
         "order": 2,
         "width": "3",
@@ -333,9 +137,9 @@
         "wires": []
     },
     {
-        "id": "ui_txt_last_gate",
+        "id": "95bd835f61fbb900",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_pin",
         "order": 3,
         "width": "3",
@@ -349,9 +153,9 @@
         "wires": []
     },
     {
-        "id": "ui_form_reserve",
+        "id": "c65a176834ccc368",
         "type": "ui_form",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Form đặt chỗ biển số",
         "label": "Đăng ký giữ chỗ (Tự sinh PIN & gửi Gmail)",
         "group": "ui_grp_reserve",
@@ -401,14 +205,14 @@
         "y": 330,
         "wires": [
             [
-                "fn_build_reserve"
+                "662b53c1d07046e2"
             ]
         ]
     },
     {
-        "id": "fn_build_reserve",
+        "id": "662b53c1d07046e2",
         "type": "function",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Sinh PIN 4 số & Soạn Email",
         "func": "const pin = String(Math.floor(1000 + Math.random() * 9000));\nconst plate = String(msg.payload.plate || \"\").trim().toUpperCase();\nconst slot = Number(msg.payload.slot);\nconst duration = Number(msg.payload.duration) || 120;\nconst email = String(msg.payload.email || \"\").trim();\n\nif (slot !== 1 && slot !== 2) {\n    return [null, { payload: \"Lỗi: Chỉ được chọn ô đỗ 1 hoặc 2!\" }, null];\n}\n\nconst mqttMsg = {\n    payload: {\n        action: \"RESERVE\",\n        slot: slot,\n        plate: plate,\n        pin: pin,\n        duration: duration\n    }\n};\n\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nlet mailMsg = null;\nlet ticketText = `Xe ${plate} (Ô ${slot}) → Mã PIN: ${pin}`;\n\nif (emailRegex.test(email)) {\n    mailMsg = {\n        to: email,\n        topic: `[SmartPark] Mã PIN mở cổng Slot ${slot} - ${plate}`,\n        payload:\n            `Chào bạn,\\n\\n` +\n            `Bạn đã đặt chỗ thành công trên hệ thống SmartPark.\\n` +\n            `- Vị trí: Slot ${slot}\\n` +\n            `- Biển số xe: ${plate}\\n` +\n            `- Mã PIN mở cổng: ${pin}\\n` +\n            `- Thời hạn giữ chỗ: ${duration} giây\\n\\n` +\n            `Vui lòng dùng mã PIN trên tại cổng VÀO và cổng RA. Nếu quá hạn mà chưa vào bãi, lượt đặt chỗ sẽ tự động hủy.`\n    };\n    ticketText += ` (đã gửi tới ${email})`;\n} else {\n    node.warn(\"Email người nhận không hợp lệ: \" + email);\n    ticketText += \" (email không hợp lệ)\";\n}\n\nconst ticketMsg = { payload: ticketText };\n\nreturn [mqttMsg, ticketMsg, mailMsg];",
         "outputs": 3,
@@ -416,20 +220,20 @@
         "y": 330,
         "wires": [
             [
-                "mqtt_out_reserve"
+                "b539400849b8848c"
             ],
             [
-                "ui_txt_pin_ticket"
+                "39392dc50957349d"
             ],
             [
-                "email_out_pin"
+                "d5eb8afb81394e0b"
             ]
         ]
     },
     {
-        "id": "ui_txt_pin_ticket",
+        "id": "39392dc50957349d",
         "type": "ui_text",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_reserve",
         "order": 2,
         "width": "6",
@@ -443,9 +247,9 @@
         "wires": []
     },
     {
-        "id": "email_out_pin",
+        "id": "d5eb8afb81394e0b",
         "type": "e-mail",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "server": "smtp.gmail.com",
         "port": "465",
         "authtype": "BASIC",
@@ -460,9 +264,9 @@
         "wires": []
     },
     {
-        "id": "ui_btn_cancel1",
+        "id": "e872871f6d206138",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Hủy đặt Slot 1",
         "group": "ui_grp_reserve",
         "order": 3,
@@ -477,14 +281,14 @@
         "y": 390,
         "wires": [
             [
-                "mqtt_out_reserve"
+                "b539400849b8848c"
             ]
         ]
     },
     {
-        "id": "ui_btn_cancel2",
+        "id": "0ebb542306583155",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Hủy đặt Slot 2",
         "group": "ui_grp_reserve",
         "order": 4,
@@ -499,14 +303,14 @@
         "y": 430,
         "wires": [
             [
-                "mqtt_out_reserve"
+                "b539400849b8848c"
             ]
         ]
     },
     {
-        "id": "mqtt_out_reserve",
+        "id": "b539400849b8848c",
         "type": "mqtt out",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Pub: reservation",
         "topic": "smartpark/reservation",
         "qos": "0",
@@ -522,9 +326,9 @@
         "wires": []
     },
     {
-        "id": "ui_tpl_pin_keypad",
+        "id": "2c747c50657c6ab3",
         "type": "ui_template",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "group": "ui_grp_pin",
         "name": "Nhập PIN mở cổng",
         "order": 1,
@@ -540,14 +344,14 @@
         "y": 490,
         "wires": [
             [
-                "fn_validate_pin"
+                "131b56e31d704a18"
             ]
         ]
     },
     {
-        "id": "fn_validate_pin",
+        "id": "131b56e31d704a18",
         "type": "function",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Kiểm tra định dạng PIN",
         "func": "const p = msg.payload || {};\nconst pin = String(p.pin || '').trim();\nif (!pin) return null;\nmsg.payload = {\n    gate: p.gate,\n    pin: pin\n};\nreturn msg;",
         "outputs": 1,
@@ -560,14 +364,14 @@
         "y": 490,
         "wires": [
             [
-                "mqtt_out_pin"
+                "b3f97bd247e9ab09"
             ]
         ]
     },
     {
-        "id": "mqtt_out_pin",
+        "id": "b3f97bd247e9ab09",
         "type": "mqtt out",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Pub: pin",
         "topic": "smartpark/pin",
         "qos": "0",
@@ -578,9 +382,9 @@
         "wires": []
     },
     {
-        "id": "ui_btn_open_in",
+        "id": "e0f4b83ba91f0877",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Mở cổng IN",
         "group": "ui_grp_control",
         "order": 1,
@@ -595,14 +399,14 @@
         "y": 560,
         "wires": [
             [
-                "mqtt_out_barrier"
+                "3e34cdc83e8a5f18"
             ]
         ]
     },
     {
-        "id": "ui_btn_close_in",
+        "id": "5ba06ea9611f1be5",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Đóng cổng IN",
         "group": "ui_grp_control",
         "order": 2,
@@ -617,14 +421,14 @@
         "y": 600,
         "wires": [
             [
-                "mqtt_out_barrier"
+                "3e34cdc83e8a5f18"
             ]
         ]
     },
     {
-        "id": "ui_btn_open_out",
+        "id": "372ff7170cad955f",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Mở cổng OUT",
         "group": "ui_grp_control",
         "order": 3,
@@ -639,14 +443,14 @@
         "y": 640,
         "wires": [
             [
-                "mqtt_out_barrier"
+                "3e34cdc83e8a5f18"
             ]
         ]
     },
     {
-        "id": "ui_btn_close_out",
+        "id": "700c899ba33e21ec",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Đóng cổng OUT",
         "group": "ui_grp_control",
         "order": 4,
@@ -661,14 +465,14 @@
         "y": 680,
         "wires": [
             [
-                "mqtt_out_barrier"
+                "3e34cdc83e8a5f18"
             ]
         ]
     },
     {
-        "id": "mqtt_out_barrier",
+        "id": "3e34cdc83e8a5f18",
         "type": "mqtt out",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Pub: barrier/cmd",
         "topic": "smartpark/barrier/cmd",
         "qos": "0",
@@ -679,9 +483,9 @@
         "wires": []
     },
     {
-        "id": "ui_btn_emerg_on",
+        "id": "57139161ffcdbab9",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Xả trạm khẩn cấp",
         "group": "ui_grp_control",
         "order": 5,
@@ -696,14 +500,14 @@
         "y": 740,
         "wires": [
             [
-                "mqtt_out_alert"
+                "013af5642158dee4"
             ]
         ]
     },
     {
-        "id": "ui_btn_emerg_off",
+        "id": "0d3717d78907152c",
         "type": "ui_button",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Tắt báo động",
         "group": "ui_grp_control",
         "order": 6,
@@ -718,14 +522,14 @@
         "y": 780,
         "wires": [
             [
-                "mqtt_out_alert"
+                "013af5642158dee4"
             ]
         ]
     },
     {
-        "id": "mqtt_out_alert",
+        "id": "013af5642158dee4",
         "type": "mqtt out",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Pub: alert",
         "topic": "smartpark/alert",
         "qos": "0",
@@ -741,9 +545,9 @@
         "wires": []
     },
     {
-        "id": "mqtt_in_alert",
+        "id": "b51c70c20c31685c",
         "type": "mqtt in",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Sub: alert",
         "topic": "smartpark/alert",
         "qos": "0",
@@ -754,14 +558,14 @@
         "y": 840,
         "wires": [
             [
-                "fn_format_toast"
+                "c359ce6e8a4e311b"
             ]
         ]
     },
     {
-        "id": "fn_format_toast",
+        "id": "c359ce6e8a4e311b",
         "type": "function",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "name": "Lọc cảnh báo",
         "func": "const p = msg.payload || {};\nif (p.type === 'FIRE' || p.type === 'POACHING' || p.type === 'INVALID_PIN') {\n    if (p.type === 'FIRE') msg.topic = 'CẢNH BÁO KHẨN CẤP';\n    else if (p.type === 'POACHING') msg.topic = 'VI PHẠM ĐỖ XE';\n    else msg.topic = 'LỖI MÃ PIN';\n    msg.payload = p.message || 'Phát hiện sự cố!';\n    return msg;\n}\nreturn null;",
         "outputs": 1,
@@ -769,14 +573,14 @@
         "y": 840,
         "wires": [
             [
-                "ui_toast_alert"
+                "27a4b23a6441fd1a"
             ]
         ]
     },
     {
-        "id": "ui_toast_alert",
+        "id": "27a4b23a6441fd1a",
         "type": "ui_toast",
-        "z": "flow_smartpark",
+        "z": "a651f49205abcd99",
         "position": "top right",
         "displayTime": "6",
         "highlight": "red",
@@ -792,7 +596,97 @@
         "wires": []
     },
     {
-        "id": "e1b030dd9a5f851c",
+        "id": "mqtt_broker_smartpark",
+        "type": "mqtt-broker",
+        "name": "EMQX Public Broker",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_grp_map",
+        "type": "ui_group",
+        "name": "1. Sơ đồ bãi xe Real-time",
+        "tab": "ui_tab_smartpark",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ui_grp_stats",
+        "type": "ui_group",
+        "name": "2. Thống kê & Môi trường",
+        "tab": "ui_tab_smartpark",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_grp_pin",
+        "type": "ui_group",
+        "name": "4. Nhập Mã PIN Mở Cổng (Khách đặt chỗ)",
+        "tab": "ui_tab_smartpark",
+        "order": 4,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_grp_reserve",
+        "type": "ui_group",
+        "name": "3. Đặt chỗ trước (Reservation)",
+        "tab": "ui_tab_smartpark",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_grp_control",
+        "type": "ui_group",
+        "name": "5. Điều khiển Cổng & Khẩn cấp",
+        "tab": "ui_tab_smartpark",
+        "order": 5,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_smartpark",
+        "type": "ui_tab",
+        "name": "SmartPark Dashboard",
+        "icon": "directions_car",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c43ef8122a390c43",
         "type": "global-config",
         "env": [],
         "modules": {
