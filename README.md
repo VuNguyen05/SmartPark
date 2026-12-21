@@ -14,26 +14,6 @@
 
 ---
 
-## Mục Lục
-
-1. [Đặt Bài Toán & Mục Tiêu Đề Tài](#1-đặt-bài-toán--mục-tiêu-đề-tài)
-2. [Tính Sáng Tạo & Điểm Mới](#2-tính-sáng-tạo--điểm-mới)
-3. [Kiến Trúc Hệ Thống & Sơ Đồ Kết Nối](#3-kiến-trúc-hệ-thống--sơ-đồ-kết-nối)
-   - [3.1. Sơ đồ khối hệ thống](#31-sơ-đồ-khối-hệ-thống)
-   - [3.2. Sơ đồ chân kết nối chi tiết (Pinout)](#32-sơ-đồ-chân-kết-nối-chi-tiết-pinout)
-   - [3.3. Thay đổi về linh kiện](#33-thay-đổi-về-linh-kiện)
-4. [Thư Viện Hình Ảnh Linh Kiện](#4-thư-viện-hình-ảnh-linh-kiện)
-5. [Giao Thức MQTT & Trao Đổi Dữ Liệu](#5-giao-thức-mqtt--trao-đổi-dữ-liệu)
-   - [5.1. Cấu hình kết nối Broker](#51-cấu-hình-kết-nối-broker)
-   - [5.2. Danh sách các kênh truyền](#52-danh-sách-các-kênh-truyền)
-   - [5.3. Nội dung dữ liệu trao đổi trên từng kênh](#53-nội-dung-dữ-liệu-trao-đổi-trên-từng-kênh)
-6. [Giao Diện Node-RED Dashboard](#6-giao-diện-node-red-dashboard)
-7. [Kết Quả](#7-kết-quả)
-8. [Hạn Chế Hiện Tại & Hướng Phát Triển](#8-hạn-chế-hiện-tại--hướng-phát-triển)
-   - [8.1. Hạn chế hiện tại](#81-hạn-chế-hiện-tại)
-   - [8.2. Hướng phát triển](#82-hướng-phát-triển)
-
----
 
 ## 1. Đặt Bài Toán & Mục Tiêu Đề Tài
 
