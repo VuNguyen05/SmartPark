@@ -321,7 +321,7 @@ https://github.com/user-attachments/assets/9f05002b-ad00-453a-a79b-cd3ec5308ae1
 
 ### 11. Các nút bấm chủ động
 - **Thao tác:** Có thể chủ động bật tắt dào chắn trên dashboard.
-- 
+
 **Video demo:**
 
 https://github.com/user-attachments/assets/c0f768c2-dfda-43fa-a103-10d4e77dd332
