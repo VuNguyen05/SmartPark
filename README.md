@@ -168,7 +168,7 @@ flowchart TB
 
 ### 5.3. Nội dung dữ liệu trao đổi trên từng kênh
 
-Các bản tin được đóng gói theo định dạng JSON gồm các nhóm thông tin sau:
+- Các bản tin được đóng gói [flows.json](./node-red/flows.json) gồm các nhóm thông tin sau:
 
 #### Cập nhật trạng thái bãi xe (smartpark/slots/status)
 
