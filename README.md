@@ -96,8 +96,8 @@ flowchart TB
 | **ESP32 DevKit V1** | Vi điều khiển | — | Bộ xử lý trung tâm, kết nối Wi-Fi **2.4GHz** & MQTT |
 | **RFID RC522 (IN)** | Đầu đọc thẻ | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SS/SDA: 5`** | Quẹt thẻ khách vãng lai cổng VÀO |
 | **RFID RC522 (OUT)** | Đầu đọc thẻ | `SCK: 18`, `MISO: 19`, `MOSI: 23`, `RST: 4`, **`SS/SDA: 15`** | Quẹt thẻ khách vãng lai cổng RA |
-| **HC-SR04 (Slot 1)** | Cảm biến siêu âm | `TRIG: 13`, `ECHO: 34` | Phát hiện xe tại Slot 1 (ngưỡng `< 10 cm`) |
-| **HC-SR04 (Slot 2)** | Cảm biến siêu âm | `TRIG: 14`, `ECHO: 35` | Phát hiện xe tại Slot 2 (ngưỡng `< 10 cm`) |
+| **HC-SR04 (Slot 1)** | Cảm biến siêu âm | `TRIG: 13`, `ECHO: 34` *(qua cầu chia áp `1kΩ/2kΩ`)* | Hạ áp `ECHO` xuống `~3.33V` bảo vệ GPIO; phát hiện xe Slot 1 (ngưỡng `< 10 cm`) |
+| **HC-SR04 (Slot 2)** | Cảm biến siêu âm | `TRIG: 14`, `ECHO: 35` *(qua cầu chia áp `1kΩ/2kΩ`)* | Hạ áp `ECHO` xuống `~3.33V` bảo vệ GPIO; phát hiện xe Slot 2 (ngưỡng `< 10 cm`) |
 | **Cảm biến lửa** | Cảm biến hồng ngoại | `VCC: 3.3V`, `GND: GND`, **`DO: 27`** *(bỏ trống `AO`)* | Phát hiện tia lửa (kích mức `LOW`, `INPUT_PULLUP`) |
 | **KY-009 RGB (Slot 1)** | LED RGB 3 trạng thái | `R: 16`, `G: 17`, `GND: GND` | Báo trạng thái Slot 1 (Xanh / Vàng / Đỏ) |
 | **KY-009 RGB (Slot 2)** | LED RGB 3 trạng thái | `R: 33`, `G: 32`, `GND: GND` | Báo trạng thái Slot 2 (Xanh / Vàng / Đỏ) |
